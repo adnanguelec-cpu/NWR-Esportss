@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart — NWR</title>
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="icon" href="nwr.png" type="image/png">
+</head>
+<body>
+  <main class="auth-wrap" style="max-width:720px;">
+    <div class="auth-card" role="main">
+      <img src="nwr.png" alt="NWR" class="auth-logo" />
+      <h1>Your cart</h1>
+      <div id="cartItems" style="text-align:left; margin:12px 0;"></div>
+      <p id="cartError" class="auth-error" style="display:none;"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end; align-items:center;">
+        <strong id="cartTotal" style="color:#eaf0ff;"></strong>
+        <button id="checkoutBtn" class="btn-primary auth-submit">Checkout</button>
+      </div>
+      <p class="auth-foot"><a href="merch.html">Continue shopping</a></p>
+    </div>
+  </main>
+
+  <script src="cart.js"></script>
+</body>
+</html>

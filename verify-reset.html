@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Verify Code — NWR</title>
+  <link rel="stylesheet" href="auth.css">
+  <link rel="icon" href="nwr.png" type="image/png">
+</head>
+<body>
+  <main class="auth-wrap">
+    <div class="auth-card" role="main" aria-labelledby="verifyTitle">
+      <img src="nwr.png" alt="NWR" class="auth-logo" />
+      <h1 id="verifyTitle">Enter verification code</h1>
+      <p class="auth-subtitle">We sent a 6‑digit code. Enter it and your new password.</p>
+      <form id="verifyForm" class="auth-form" novalidate>
+        <label>
+          Code
+          <input type="text" name="code" inputmode="numeric" maxlength="6" pattern="\d{6}" required placeholder="123456" />
+        </label>
+        <label>
+          New password
+          <input type="password" name="newPassword" required minlength="6" placeholder="••••••••" />
+        </label>
+        <p class="auth-error" id="verifyError" style="display:none;"></p>
+        <p class="auth-success" id="verifySuccess" style="display:none;"></p>
+        <button type="submit" class="btn-primary auth-submit">Reset password</button>
+      </form>
+      <p class="auth-foot"><a href="reset-password.html">Resend code</a> · <a href="login.html">Back to login</a></p>
+    </div>
+  </main>
+
+  <script src="auth-storage.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('verifyForm');
+      const err = document.getElementById('verifyError');
+      const ok = document.getElementById('verifySuccess');
+      const showErr = (m)=>{ err.textContent=m; err.style.display='block'; ok.style.display='none'; };
+      const showOk  = (m)=>{ ok.textContent=m; ok.style.display='block'; err.style.display='none'; };
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        err.style.display='none'; ok.style.display='none';
+
+        const raw = sessionStorage.getItem('nwr-reset');
+        if (!raw) { showErr('No reset request found. Start over.'); return; }
+        const data = JSON.parse(raw);
+        if (Date.now() > data.expires) { showErr('Code expired. Request a new one.'); sessionStorage.removeItem('nwr-reset'); return; }
+
+        const fd = new FormData(form);
+        const code = (fd.get('code') || '').trim();
+        const newPassword = fd.get('newPassword') || '';
+        if (code !== data.code) { showErr('Invalid code'); return; }
+
+        try {
+          const users = window.authStore.getUsers();
+          const idx = users.findIndex(u => u.email === data.email);
+          if (idx === -1) { showErr('User not found'); return; }
+          const newHash = await window.authStore.hashPassword(newPassword);
+          users[idx].passwordHash = newHash;
+          window.authStore.saveUsers(users);
+          sessionStorage.removeItem('nwr-reset');
+          showOk('Password reset successful. Redirecting to login…');
+          setTimeout(()=>{ window.location.href = 'login.html'; }, 1500);
+        } catch {
+          showErr('Could not reset password. Try again.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

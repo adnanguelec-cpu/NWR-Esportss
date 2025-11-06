@@ -1,0 +1,242 @@
+:root{
+  --bg-1: #05103a;
+  --bg-2: #071742;
+  --card: rgba(255,255,255,0.04);
+  --muted: #a8b3d6;
+  --accent: #5b7df0;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; color:#e6eefc}
+body{
+  background: radial-gradient(800px 400px at 10% 10%, rgba(91,125,240,0.08), transparent),
+              linear-gradient(180deg,var(--bg-1), var(--bg-2));
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.auth-wrap { width:100%; max-width:420px; margin:auto; }
+
+.auth-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  padding:28px;
+  border-radius:14px;
+  box-shadow: 0 20px 60px rgba(5,10,30,0.6);
+  text-align:center;
+}
+
+.auth-logo { width:64px; height:64px; border-radius:10px; object-fit:cover; margin-bottom:10px; }
+.auth-card h1 { margin:6px 0 14px; font-size:1.2rem; color:#eaf0ff; }
+.auth-form { display:flex; flex-direction:column; gap:12px; text-align:left; }
+
+.auth-form label { font-weight:600; color:var(--muted); font-size:0.9rem; }
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form textarea {
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.02);
+  color:#eaf0ff;
+  box-sizing: border-box;
+}
+
+.auth-form input::placeholder { color: rgba(235,240,255,0.35); }
+
+.btn-primary.auth-submit{
+  margin-top:6px;
+  background: linear-gradient(90deg,var(--accent), #0ea5e9);
+  color:#fff;
+  border:0;
+  padding:10px 12px;
+  border-radius:10px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow: 0 8px 28px rgba(91,125,240,0.2);
+}
+
+.auth-foot { margin-top:14px; color:var(--muted); font-size:0.9rem; }
+.auth-foot a { color:#dbe9ff; text-decoration:underline; }
+
+/* cleaner "Remember me" control */
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* small checkbox with text on the left, clean typography */
+.remember-row{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-label{
+  order: 0;                /* keep text on the left */
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* compact square checkbox (no visible checkmark; fills blue when checked) */
+.remember-checkbox {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 2px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* ensure any previous pseudo-checkmark is hidden */
+.remember-checkbox::after { display: none !important; content: none !important; }
+
+/* fill with blue when checked (no checkmark) */
+.remember-checkbox:checked {
+  background: linear-gradient(90deg, var(--accent), #0ea5e9);
+  border-color: transparent;
+  box-shadow: 0 6px 14px rgba(14,38,90,0.14);
+}
+
+/* focus ring */
+.remember-checkbox:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(91,125,240,0.10);
+}
+
+/* light mode: keep blue fill for checked state */
+.theme-light .remember-checkbox:checked {
+  background: linear-gradient(90deg, var(--accent), #0ea5e9);
+  border-color: transparent;
+}
+
+/* small red error message below inputs */
+.auth-error {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  color: #ef4444;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* "Forgot password?" link (shown after error) */
+.forgot-link {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--accent, #5b7df0);
+  text-decoration: underline;
+  text-align: right;
+}
+
+/* subtitle text under title */
+.auth-subtitle {
+  margin: 0 0 12px;
+  color: var(--muted, #a8b3d6);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* success message (green) */
+.auth-success {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.2);
+  color: #22c55e;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Page fade-in/out for auth pages */
+@keyframes pageFadeIn { from { opacity: 0 } to { opacity: 1 } }
+body {
+  opacity: 0;
+  animation: pageFadeIn 220ms ease forwards;
+}
+body.is-exiting {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; opacity: 1 }
+}
+
+/* Disable any page fade/splash on auth pages */
+body, body.page-fade, body.is-exiting {
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+#nwrSplash, .splash-overlay { display: none !important; }
+
+@media (max-width:480px){
+  .auth-card{ padding:18px; border-radius:10px }
+  .auth-logo{ width:56px; height:56px }
+}
+
+/* Splash overlay (no shine) */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 140% at 50% 0%, #0b1e3a 0%, #081735 50%, #06122a 100%);
+  opacity: 1;
+  transition: opacity 900ms ease-in-out; /* slower fade */
+  pointer-events: all;
+}
+.splash-overlay.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+.splash-logo { position: relative; width: 120px; height: 120px; }
+.splash-logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 30px rgba(91,125,240,0.35)) drop-shadow(0 0 18px rgba(91,125,240,0.25)); }
+
+/* Scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 500ms ease, transform 500ms ease;
+  will-change: opacity, transform;
+}
+[data-reveal="up"]    { transform: translateY(16px); }
+[data-reveal="left"]  { transform: translateX(-16px); }
+[data-reveal="right"] { transform: translateX(16px); }
+[data-reveal="fade"]  { transform: none; }
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}

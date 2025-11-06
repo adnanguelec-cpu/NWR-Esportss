@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile — NWR</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="icon" href="nwr.png" type="image/png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav container">
+      <a href="index.html#home" class="brand">
+        <img src="nwr.png" class="brand-logo" alt="NWR">
+        <span class="brand-text">NWR</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="merch.html">Merch</a>
+        <a href="index.html#socials">Socials</a>
+      </nav>
+      <div class="nav-right">
+        <button class="btn btn-ghost btn-cart" id="openCart" type="button" aria-label="Open cart">🛒 <span class="cart-count" id="cartCount">0</span></button>
+        <a class="btn btn-primary" href="index.html#socials">Apply</a>
+       </div>
+     </div>
+   </header>
+
+   <main class="container page-main">
+     <div class="page-header">
+       <h1>Edit profile</h1>
+       <p class="muted">Update your display name and bio.</p>
+     </div>
+
+     <div class="page-grid single-column">
+       <section class="page-panel">
+         <div class="card">
+           <form id="profileForm" class="form">
+             <label>Display name
+               <input type="text" name="displayName" value="NWR User" />
+             </label>
+             <label>Email
+               <input type="email" name="email" value="user@example.com" />
+             </label>
+             <label>Bio
+               <textarea name="bio" rows="4">Competitive Fortnite player.</textarea>
+             </label>
+
+             <div class="form-actions">
+               <button type="submit" class="btn btn-primary">Save</button>
+               <a class="btn btn-ghost" href="account.html">Cancel</a>
+             </div>
+           </form>
+         </div>
+       </section>
+     </div>
+   </main>
+
+   <script>
+     // minimal local save for the demo
+     document.addEventListener('DOMContentLoaded', function () {
+       var form = document.getElementById('profileForm');
+       if (!form) return;
+       form.addEventListener('submit', function (e) {
+         e.preventDefault();
+         // pretend save
+         alert('Profile saved (demo)');
+         window.location.href = 'account.html';
+       });
+     });
+   </script>
+   <script src="script.js"></script>
+   <script src="cart.js"></script>
+ </body>
+ </html>

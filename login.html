@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Log in — NWR</title>
+  <link rel="stylesheet" href="auth.css">
+  <link rel="icon" href="nwr.png" type="image/png">
+</head>
+<body>
+  <main class="auth-wrap">
+    <div class="auth-card" role="main" aria-labelledby="loginTitle">
+      <img src="nwr.png" alt="NWR" class="auth-logo" />
+      <h1 id="loginTitle">Log in</h1>
+      <form id="authLogin" class="auth-form" novalidate>
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required placeholder="••••••••" />
+        </label>
+        <p class="auth-error" id="loginError" style="display:none;"></p>
+        <a href="reset-password.html" class="forgot-link" id="forgotLink" style="display:none;">Forgot password?</a>
+        <button type="submit" class="btn-primary auth-submit">Continue</button>
+      </form>
+      <p class="auth-foot">No account? <a href="signup.html">Create one</a> · <a href="index.html">Back home</a></p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="auth-storage.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('authLogin');
+      const errorEl = document.getElementById('loginError');
+      const forgotLink = document.getElementById('forgotLink');
+      let failed = 0;
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.style.display = 'block';
+        if (++failed >= 1) forgotLink.style.display = 'block';
+      }
+      function hideError() { errorEl.style.display = 'none'; }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideError();
+        const fd = new FormData(form);
+        const email = (fd.get('email') || '').trim().toLowerCase();
+        const password = fd.get('password') || '';
+
+        try {
+          const user = await window.authStore.verifyUser(email, password);
+          if (!user) { showError('Incorrect email or password'); return; }
+          localStorage.setItem('nwr-auth', 'true');
+          localStorage.setItem('nwr-user', JSON.stringify({ username: user.username, email: user.email }));
+          window.location.href = 'index.html';
+        } catch (err) {
+          showError('Login error. Try again.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

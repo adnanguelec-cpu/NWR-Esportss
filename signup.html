@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign up — NWR</title>
+  <link rel="stylesheet" href="auth.css">
+  <link rel="icon" href="nwr.png" type="image/png">
+</head>
+<body>
+  <main class="auth-wrap">
+    <div class="auth-card" role="main" aria-labelledby="signupTitle">
+      <img src="nwr.png" alt="NWR" class="auth-logo" />
+      <h1 id="signupTitle">Create account</h1>
+      <form id="authSignup" class="auth-form">
+        <label>
+          Username
+          <input type="text" name="username" required placeholder="yourname" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required minlength="6" placeholder="••••••••" />
+        </label>
+        <p class="auth-error" id="signupError" style="display:none;"></p>
+        <button type="submit" class="btn-primary auth-submit">Create account</button>
+      </form>
+      <p class="auth-foot">Already have an account? <a href="login.html">Log in</a> · <a href="index.html">Back home</a></p>
+    </div>
+  </main>
+
+  <script src="auth-storage.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('authSignup');
+      const errorEl = document.getElementById('signupError');
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.style.display = 'block';
+      }
+      function hideError() {
+        errorEl.style.display = 'none';
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideError();
+        const fd = new FormData(form);
+        const username = (fd.get('username') || '').trim();
+        const email = (fd.get('email') || '').trim().toLowerCase();
+        const password = fd.get('password') || '';
+
+        try {
+          await window.authStore.createUser({ username, email, password });
+          localStorage.setItem('nwr-auth', 'true');
+          localStorage.setItem('nwr-user', JSON.stringify({ username, email }));
+          window.location.href = 'index.html';
+        } catch (err) {
+          showError(err.message || 'Signup error');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

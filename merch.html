@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merch — NWR</title>
+    <link rel="icon" type="image/png" href="nwr.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="container">
+        <nav class="nav">
+            <a href="index.html" class="nav-logo"><img src="nwr.png" alt="NWR"></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="merch.html" class="active">Merch</a>
+                <a href="cart.html" id="cartLink">Cart (<span id="cartCount">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" style="padding:40px 20px;">
+        <h1>Merch</h1>
+        
+        <div style="display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));">
+          <!-- Hoodie -->
+          <div class="merch-item" style="border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:20px; text-align:center;">
+            <h3>NWR Hoodie</h3>
+            <p style="font-size:1.2rem; font-weight:700; color:#5b7df0;">$25.00</p>
+            <button 
+              class="btn btn-primary" 
+              onclick="addToCart('hoodie', 'NWR Hoodie', 'price_XXXXXXXXXXXX', 2500)"
+              style="width:100%;">
+              Add to Cart
+            </button>
+          </div>
+
+          <!-- Add more products here -->
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="nwr.png" alt="NWR logo" class="brand-logo" />
+                <span class="brand-text">NWR</span>
+            </div>
+            <nav class="footer-links">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#reviews">Reviews</a>
+                <a href="merch.html">Merch</a>
+                <a href="index.html#socials">Socials</a>
+            </nav>
+            <div class="footer-socials">
+                <a href="https://www.tiktok.com/@nwruprise?_r=1&_t=ZN-914FIoL8RK2" target="_blank" rel="noopener">TikTok</a>
+                <a href="https://x.com/nwruprise?s=21" target="_blank" rel="noopener">X</a>
+                <a href="https://youtube.com/@nwruprise?si=DkTbpIoTQ_Fd-v4s" target="_blank" rel="noopener">YouTube</a>
+                <a href="https://discord.gg/MYpq8u9Szy" target="_blank" rel="noopener">Discord</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© <span id="year"></span> NWR Esports. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Reuse existing modals so auth/theme work the same across pages -->
+    <div class="modal" id="loginModal" aria-hidden="true" role="dialog" aria-labelledby="loginTitle">
+        <div class="modal-backdrop" id="loginBackdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeLogin" aria-label="Close">✕</button>
+            <h3 id="loginTitle">Log in</h3>
+            <form class="form" id="loginForm">
+                <label>
+                    <span>Email</span>
+                    <input type="email" required placeholder="you@example.com" />
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" required placeholder="••••••••" />
+                </label>
+                <button type="submit" class="btn btn-primary" style="width:100%">Continue</button>
+            </form>
+            <p class="form-note">No account yet? <a href="#" id="toSignup">Sign up</a></p>
+            <p class="form-note">Demo only — no account is created.</p>
+        </div>
+    </div>
+
+    <div class="modal" id="signupModal" aria-hidden="true" role="dialog" aria-labelledby="signupTitle">
+        <div class="modal-backdrop" id="signupBackdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeSignup" aria-label="Close">✕</button>
+            <h3 id="signupTitle">Create your account</h3>
+            <form class="form" id="signupForm">
+                <label>
+                    <span>Username</span>
+                    <input type="text" required placeholder="yourname" />
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" required placeholder="you@example.com" />
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" required placeholder="••••••••" minlength="6" />
+                </label>
+                <button type="submit" class="btn btn-primary" style="width:100%">Create account</button>
+            </form>
+            <p class="form-note">Already have an account? <a href="#" id="toLogin">Log in</a></p>
+            <p class="form-note">Demo only — no account is created.</p>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar" aria-hidden="true">
+        <div class="cart-backdrop" id="cartBackdrop"></div>
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="cart-close" id="closeCart" aria-label="Close cart">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="cart-empty">Your cart is empty.</p>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display:none">
+                <div class="cart-total">
+                    <span>Total: $<span id="cartTotal">0</span></span>
+                </div>
+                <button class="btn btn-primary" id="checkoutBtn" style="width:100%">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ensure scripts are included -->
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <button id="buyHat" class="btn btn-primary">Buy Hat</button>
+
+    <script>
+      document.getElementById('buyHat')?.addEventListener('click', async () => {
+        try {
+          const resp = await fetch('/api/create-checkout-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              items: [
+                { price: 'price_1234567890abcdef', quantity: 1 } // <- replace with your price ID
+              ]
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || 'Failed to start checkout');
+          window.location.href = data.url; // redirect to Stripe Checkout
+        } catch (e) {
+          console.error(e);
+          // show inline error if you want
+          alert('Could not start checkout');
+        }
+      });
+    </script>
+
+    <script>
+    function addToCart(id, name, priceId, unitAmount) {
+      const cart = JSON.parse(localStorage.getItem('nwr-cart') || '[]');
+      const existing = cart.find(item => item.id === id);
+      
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ id, name, priceId, unitAmount, quantity: 1 });
+      }
+      
+      localStorage.setItem('nwr-cart', JSON.stringify(cart));
+      updateCartCount();
+      
+      // Show feedback
+      const btn = event.target;
+      const oldText = btn.textContent;
+      btn.textContent = 'Added!';
+      btn.style.background = '#22c55e';
+      setTimeout(() => {
+        btn.textContent = oldText;
+        btn.style.background = '';
+      }, 800);
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('nwr-cart') || '[]');
+      const total = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      const countEl = document.getElementById('cartCount');
+      if (countEl) countEl.textContent = total;
+    }
+
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+ </body>
+ </html>
+
+<style>
+/* Merch item cards */
+.merch-item {
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.merch-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(91,125,240,0.2);
+}
+
+/* Button helpers */
+.btn-small {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  color: #eaf0ff;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.btn-small:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.35);
+}
+</style>
+
+
